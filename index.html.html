@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10060d">
+<title>For Raghad | A Rose For You 🌹</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #ef9db5;
+  --gold: #d9bd8c;
+  --bg: #10060d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #fff0f2;
+  font-family: Cairo, sans-serif;
+
+  background:
+    radial-gradient(ellipse at 50% 43%, #70213c44, transparent 42%),
+    radial-gradient(ellipse at 50% 100%, #32102166, transparent 55%),
+    linear-gradient(135deg, #090509, #1b0b16 55%, #090609);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image: radial-gradient(#ffffff 0.5px, transparent .5px);
+  background-size: 5px 5px;
+}
+
+.container {
+  width: min(100% - 30px, 1050px);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 27px 0;
+}
+
+.logo {
+  direction: ltr;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.tag {
+  color: #b89aa8;
+  font-size: 11px;
+  border: 1px solid #ffffff20;
+  border-radius: 30px;
+  padding: 8px 16px;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 45px;
+}
+
+.intro {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  opacity: 0;
+  animation: reveal 1.5s .3s forwards;
+}
+
+h1 {
+  font-family: Amiri, serif;
+  font-weight: 400;
+  font-size: clamp(55px, 10vw, 100px);
+  line-height: 1.3;
+  color: #f8dce5;
+  text-shadow: 0 0 45px #ec789d44;
+  opacity: 0;
+  animation: reveal 1.5s .6s forwards;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #c5a8b3;
+  opacity: 0;
+  animation: reveal 1.5s .9s forwards;
+}
+
+/* مساحة الوردة */
+
+.flower-area {
+  width: min(500px, 100%);
+  height: 470px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e65b9230, transparent 70%);
+  filter: blur(25px);
+  animation: glow 5s ease-in-out infinite;
+}
+
+.flower {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+/* رسم الساق */
+
+.draw {
+  fill: none;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 3s cubic-bezier(.45,0,.2,1) forwards;
+}
+
+.stem {
+  stroke: url(#stemGradient);
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation-delay: .5s;
+}
+
+.branch {
+  stroke: #698c62;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation-duration: 1.5s;
+}
+
+.leaf {
+  fill: url(#leafGradient);
+  stroke: #78976b;
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leafOpen 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.leaf-vein {
+  fill: none;
+  stroke: #b2bd85;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawLine 1.5s 3.1s forwards;
+}
+
+/* البتلات */
+
+.petal {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: petalBloom 2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.outer {
+  fill: url(#outerPetal);
+  stroke: #8f3151;
+  stroke-width: 1.2;
+}
+
+.middle {
+  fill: url(#middlePetal);
+  stroke: #b14e6c;
+  stroke-width: 1;
+}
+
+.inner {
+  fill: url(#innerPetal);
+  stroke: #d47b91;
+  stroke-width: .9;
+}
+
+.petal1 { animation-delay: 3.0s; }
+.petal2 { animation-delay: 3.25s; }
+.petal3 { animation-delay: 3.5s; }
+.petal4 { animation-delay: 3.75s; }
+.petal5 { animation-delay: 4.0s; }
+.petal6 { animation-delay: 4.25s; }
+.petal7 { animation-delay: 4.5s; }
+.petal8 { animation-delay: 4.75s; }
+.petal9 { animation-delay: 5.0s; }
+.petal10 { animation-delay: 5.2s; }
+.petal11 { animation-delay: 5.4s; }
+.petal12 { animation-delay: 5.6s; }
+
+.flower-center {
+  fill: #f5b98d;
+  stroke: #c76a70;
+  stroke-width: 1;
+  opacity: 0;
+  animation: centerAppear 1.5s 5.8s forwards;
+}
+
+/* حركة الوردة بعد اكتمالها */
+
+.flower-head {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: gentleSway 6s 7s ease-in-out infinite;
+}
+
+/* اللمعات */
+
+.sparkle {
+  position: absolute;
+  color: #e9c78f;
+  animation: sparkle 4s ease-in-out infinite;
+  opacity: 0;
+  z-index: 3;
+}
+
+.sp1 { top: 16%; left: 12%; animation-delay: 2s; }
+.sp2 { top: 30%; right: 12%; animation-delay: 3s; }
+.sp3 { bottom: 20%; left: 15%; animation-delay: 4s; }
+.sp4 { bottom: 27%; right: 15%; animation-delay: 2.5s; }
+.sp5 { top: 10%; right: 30%; animation-delay: 5s; }
+
+.message {
+  width: min(650px, 100%);
+  padding: 28px 20px;
+  border: 1px solid #d9bd8c35;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#ffffff0b,#ffffff02);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 90px #0006;
+  opacity: 0;
+  animation: reveal 1.5s 6.5s forwards;
+}
+
+.message p {
+  font-family: Amiri, serif;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.9;
+  color: #f6dce5;
+}
+
+.message small {
+  display: block;
+  color: #c5a2b1;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.line {
+  width: 70px;
+  height: 1px;
+  margin: 20px auto;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.heart {
+  color: #ed86a8;
+  display: inline-block;
+  animation: heartbeat 1.8s infinite;
+}
+
+footer {
+  text-align: center;
+  direction: ltr;
+  color: #8c7180;
+  font-size: 10px;
+  letter-spacing: 3px;
+  padding: 20px 0 30px;
+}
+
+/* الأنيميشن */
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes leafOpen {
+  0% {
+    opacity: 0;
+    transform: scale(.05) rotate(-35deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes petalBloom {
+  0% {
+    opacity: 0;
+    transform: scale(.03) rotate(-25deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.1) rotate(5deg);
+  }
+  80% {
+    transform: scale(.97) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes centerAppear {
+  from {
+    opacity: 0;
+    transform: scale(.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleSway {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+@keyframes glow {
+  0%,100% { transform: scale(.9); opacity: .6; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%,100% {
+    opacity: 0;
+    transform: scale(.3) rotate(0);
+  }
+  50% {
+    opacity: .9;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.2); }
+}
+
+@media(max-width:550px) {
+  .flower-area {
+    height: 370px;
+  }
+
+  header {
+    padding: 18px 0;
+  }
+
+  .tag {
+    font-size: 9px;
+  }
+
+  .message {
+    padding: 20px 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">FOR <span>RAGHAD</span> ✦</div>
+  <div class="tag">صُنعت بكل حب</div>
+</header>
+
+<section class="hero">
+
+<p class="intro">A SPECIAL FLOWER FOR A SPECIAL SOUL</p>
+
+<h1>إلى رغــد</h1>
+
+<p class="subtitle">
+هناك أشياء جميلة… يكفي أنها تشبهكِ.
+</p>
+
+<div class="flower-area">
+
+<div class="glow"></div>
+
+<span class="sparkle sp1">✧</span>
+<span class="sparkle sp2">✦</span>
+<span class="sparkle sp3">✧</span>
+<span class="sparkle sp4">✦</span>
+<span class="sparkle sp5">✧</span>
+
+<svg class="flower" viewBox="0 0 500 470"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#a6b77c"/>
+<stop offset="1" stop-color="#365b40"/>
+</linearGradient>
+
+<linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#a7c18a"/>
+<stop offset=".5" stop-color="#527b55"/>
+<stop offset="1" stop-color="#254431"/>
+</linearGradient>
+
+<radialGradient id="outerPetal" cx="30%" cy="20%">
+<stop stop-color="#ffc4cf"/>
+<stop offset=".35" stop-color="#df7796"/>
+<stop offset=".75" stop-color="#a63e60"/>
+<stop offset="1" stop-color="#641a38"/>
+</radialGradient>
+
+<radialGradient id="middlePetal" cx="35%" cy="20%">
+<stop stop-color="#ffe0df"/>
+<stop offset=".4" stop-color="#ef9aaf"/>
+<stop offset="1" stop-color="#9b3155"/>
+</radialGradient>
+
+<radialGradient id="innerPetal" cx="35%" cy="20%">
+<stop stop-color="#ffe3d7"/>
+<stop offset=".5" stop-color="#ed9ba9"/>
+<stop offset="1" stop-color="#a93d5b"/>
+</radialGradient>
+
+<filter id="roseShadow" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur stdDeviation="9"/>
+</filter>
+
+</defs>
+
+<!-- ظل الوردة -->
+
+<ellipse cx="250" cy="185" rx="110" ry="100"
+fill="#ec668f" opacity=".15" filter="url(#roseShadow)"/>
+
+<!-- الساق -->
+
+<path class="draw stem"
+d="M250 185 C246 245 255 320 251 420"/>
+
+<!-- الأغصان -->
+
+<path class="draw branch"
+d="M251 310 C216 280 183 280 161 293"
+style="animation-delay:2.2s"/>
+
+<path class="draw branch"
+d="M252 350 C280 320 317 316 337 330"
+style="animation-delay:2.5s"/>
+
+<!-- الأوراق -->
+
+<path class="leaf"
+style="animation-delay:2.3s"
+d="M250 315 C218 257 155 263 150 291 C146 326 206 345 250 315Z"/>
+
+<path class="leaf"
+style="animation-delay:2.7s"
+d="M252 355 C280 295 345 295 354 325 C361 357 300 379 252 355Z"/>
+
+<path class="leaf"
+style="animation-delay:3s"
+d="M248 385 C222 350 188 350 181 369 C180 390 218 407 248 385Z"/>
+
+<!-- عروق الأوراق -->
+
+<path class="leaf-vein"
+d="M155 290 Q200 300 246 314"/>
+
+<path class="leaf-vein"
+d="M350 325 Q305 345 255 354"
+style="animation-delay:3.3s"/>
+
+<!-- رأس الوردة -->
+
+<g class="flower-head">
+
+<!-- البتلات الخارجية -->
+
+<path class="petal outer petal1"
+d="M250 190 C183 177 148 112 180 72
+C208 38 254 72 259 125
+C263 152 258 174 250 190Z"/>
+
+<path class="petal outer petal2"
+d="M250 190 C206 133 216 54 265 42
+C309 31 331 88 299 137
+C282 161 264 179 250 190Z"/>
+
+<path class="petal outer petal3"
+d="M250 190 C271 117 333 84 369 119
+C405 157 360 201 307 207
+C282 209 261 201 250 190Z"/>
+
+<path class="petal outer petal4"
+d="M250 190 C326 176 376 220 355 265
+C335 306 277 277 255 232
+C247 215 245 201 250 190Z"/>
+
+<path class="petal outer petal5"
+d="M250 190 C294 254 263 318 219 309
+C168 299 170 244 203 211
+C221 193 237 188 250 190Z"/>
+
+<path class="petal outer petal6"
+d="M250 190 C179 226 116 189 137 147
+C158 102 217 125 245 166
+C251 176 253 185 250 190Z"/>
+
+<!-- البتلات الوسطى -->
+
+<path class="petal middle petal7"
+d="M250 183 C217 143 220 99 251 89
+C287 77 306 118 284 157
+C272 177 261 184 250 183Z"/>
+
+<path class="petal middle petal8"
+d="M250 183 C282 137 329 145 330 175
+C330 211 286 224 259 201Z"/>
+
+<path class="petal middle petal9"
+d="M250 183 C215 207 195 250 225 269
+C252 285 282 250 269 215Z"/>
+
+<!-- البتلات الداخلية -->
+
+<path class="petal inner petal10"
+d="M250 184 C230 150 246 126 266 129
+C291 133 288 168 266 190Z"/>
+
+<path class="petal inner petal11"
+d="M250 184 C281 171 302 190 291 211
+C278 233 253 219 250 184Z"/>
+
+<path class="petal inner petal12"
+d="M250 184 C224 193 219 222 241 233
+C258 242 270 215 250 184Z"/>
+
+<!-- قلب الوردة -->
+
+<circle class="flower-center" cx="253" cy="186" r="10"/>
+
+<circle class="flower-center" cx="247" cy="195" r="4"
+style="animation-delay:6s"/>
+
+</g>
+
+</svg>
+</div>
+
+<!-- رسالة رغد -->
+
+<div class="message">
+
+<p>
+بعض الجمال لا تصفه الكلمات…<br>
+وبعض الأشخاص يجعلون كل شيء حولهم أجمل.<br>
+أنتِ وردتي الأجمل يا رغد
+<span class="heart">♥</span>
+</p>
+
+<div class="line"></div>
+
+<small>
+وردة صغيرة… لشخص ليس عادياً أبداً.
+</small>
+
+</div>
+
+</section>
+
+<footer>
+MADE WITH ♥ — FOR RAGHAD
+</footer>
+
+</div>
+
+</body>
+</html>
